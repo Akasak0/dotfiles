@@ -33,6 +33,10 @@ for file in .??*; do
     ln -fvns "$DOTPATH/$file" "$HOME/$file"
 done
 
+# karabiner.json を Karabiner-Elements の config に移動
+echo "Deploying config file ..."
+ln -fvns "$DOTPATH/karabiner.json" "$HOME/.config/karabiner/karabiner.json"
+
 # 入っていなければ、コマンドライン・デベロッパツールをインストール
 xcode-select -p 1>/dev/null || {
   echo "Installing Command line tools ..."
