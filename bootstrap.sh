@@ -64,7 +64,7 @@ while IFS=$'\t' read -r key val; do
     ln -fvns "$CONFIG_PATH/files/$key" "$link_path"
 done < <(
     jq -r 'to_entries[] | [.key, .value] | @tsv' \
-        "$CONFIG_PATH/config/relation.json"
+        "$CONFIG_PATH/relations/relations.json"
 )
 
 
