@@ -1,0 +1,5 @@
+{
+    "capslock_vim_layer.json": "$HOME/.config/karabiner/assets/complex_modifications",
+    "karabiner.json": "$HOME/.config/karabiner",
+    "iterm2/AppSupport": "$HOME/.config"
+}

@@ -33,10 +33,6 @@ for file in .??*; do
     ln -fvns "$DOTPATH/$file" "$HOME/$file"
 done
 
-# karabiner.json を Karabiner-Elements の config に移動
-echo "Deploying config file ..."
-ln -fvns "$DOTPATH/karabiner.json" "$HOME/.config/karabiner/karabiner.json"
-
 # 入っていなければ、コマンドライン・デベロッパツールをインストール
 xcode-select -p 1>/dev/null || {
   echo "Installing Command line tools ..."
@@ -53,6 +49,24 @@ fi
 
 # homebrew, cask and mas
 brew bundle -v
+
+# config ファイルのシンボリックリンクを貼る
+CONFIG_PATH="$DOTPATH/configurations"
+while IFS=$'\t' read -r key val; do
+    val="${val//\$HOME/$HOME}"
+    link_path="$val/$key"
+    link_dir="$(dirname "$link_path")"
+
+    if [[ ! -d "$link_dir" ]]; then
+        mkdir -p "$link_dir"
+    fi
+
+    ln -fvns "$CONFIG_PATH/files/$key" "$link_path"
+done < <(
+    jq -r 'to_entries[] | [.key, .value] | @tsv' \
+        "$CONFIG_PATH/config/relation.json"
+)
+
 
 # Python のアップデート
 PYTHON_VERSION=3.15.1
@@ -91,12 +105,15 @@ ln -sfn "$gpp_path" "$GCC_BIN/g++"
 ln -sfn "$gcc_path" "$GCC_BIN/gcc"
 
 # AtCoder Library の導入
-if [ ! -d "$HOME/src" ]; then
-    mkdir -p "$HOME/src"
+
+SRC_PATH="$HOME/src"
+ATLIB_PATH="$SRC_PATH/ac-library"
+if [ ! -d "$SRC_PATH" ]; then
+    mkdir -p "$SRC_PATH"
 fi
 
-if [ ! -d "$HOME/src/ac-library/" ]; then
-    git clone https://github.com/atcoder/ac-library.git "$HOME/src/ac-library/"
+if [ ! -d "$ATLIB_PATH" ]; then
+    git clone https://github.com/atcoder/ac-library.git "$ATLIB_PATH"
 fi
 
 chmod 755 "$DOTPATH/scripts/a++"
@@ -108,14 +125,15 @@ cp "$DOTPATH/scripts/a++" "$HOME/bin"
 
 # Countdown.app のアップデート
 PREVIOUS_PATH=$(pwd)
-if [ -d "$HOME/countdown" ]; then
+COUNTDOWN_PATH="$SRC_PATH/countdown"
+if [ -d "$COUNTDOWN_PATH" ]; then
     echo "Updating Countdown.app ..."
     
     # 更新の前に終了しておく
     osascript -e 'tell application "Countdown.app" to quit'
 
     # 前のディレクトリを記録してから移動
-    cd "$HOME/countdown/"
+    cd "$COUNTDOWN_PATH"
 
     # 前のブランチを記録してから main に checkout
     PREVIOUS_BRANCH=$(git rev-parse --abbrev-ref HEAD)
@@ -132,8 +150,8 @@ else
     echo "Installing Countdown.app..."
 
     # クローンしてビルド
-    git clone https://github.com/tuttu630tttu/countdown.git "$HOME/countdown"
-    cd "$HOME/countdown"
+    git clone https://github.com/tuttu630tttu/countdown.git "$COUNTDOWN_PATH"
+    cd "$COUNTDOWN_PATH"
     bash scripts/build-app.sh
 fi
 cd "$PREVIOUS_PATH"
