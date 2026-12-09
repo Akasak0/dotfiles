@@ -116,12 +116,17 @@ if [ ! -d "$ATLIB_PATH" ]; then
     git clone https://github.com/atcoder/ac-library.git "$ATLIB_PATH"
 fi
 
-chmod 755 "$DOTPATH/scripts/a++"
+# スクリプトのシンボリックリンクを ~/bin に貼る
 if [ ! -d "$HOME/bin" ]; then
     mkdir -p "$HOME/bin"
     chmod 755 "$HOME/bin"
 fi
-cp "$DOTPATH/scripts/a++" "$HOME/bin"
+
+for file in $(ls $DOTPATH/scripts); do
+    chmod 755 "$DOTPATH/scripts/$file"
+    
+    ln -fvns "$DOTPATH/scripts/$file" "$HOME/bin/$file"
+done
 
 # Countdown.app のアップデート
 PREVIOUS_PATH=$(pwd)

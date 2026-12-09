@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+
+open -a "Dia" https://google.com/search?q="$*"
+
