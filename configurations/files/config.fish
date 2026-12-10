@@ -17,6 +17,7 @@ alias us26='ssh akasako@192.168.64.6'
 # alias g++ g++-16
 # alias gcc gcc-16
 alias shojin="cd $HOME/kyopro/shojin/"
+alias contest="cd $HOME/kyopro/contest/"
 
 # scripts
 export PATH="$PATH:$HOME/bin"
