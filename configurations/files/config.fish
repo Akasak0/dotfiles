@@ -19,6 +19,8 @@ alias us26='ssh akasako@192.168.64.6'
 alias shojin="cd $HOME/kyopro/shojin/"
 alias contest="cd $HOME/kyopro/contest/"
 
+alias vim="nvim"
+
 # scripts
 export PATH="$PATH:$HOME/bin"
 
