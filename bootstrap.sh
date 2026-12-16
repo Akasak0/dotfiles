@@ -124,7 +124,7 @@ fi
 
 for file in $(ls $DOTPATH/scripts); do
     chmod 755 "$DOTPATH/scripts/$file"
-    
+
     ln -fvns "$DOTPATH/scripts/$file" "$HOME/bin/$file"
 done
 
@@ -133,7 +133,7 @@ PREVIOUS_PATH=$(pwd)
 COUNTDOWN_PATH="$SRC_PATH/countdown"
 if [ -d "$COUNTDOWN_PATH" ]; then
     echo "Updating Countdown.app ..."
-    
+
     # 更新の前に終了しておく
     osascript -e 'tell application "Countdown.app" to quit'
 
@@ -159,5 +159,12 @@ else
     cd "$COUNTDOWN_PATH"
     bash scripts/build-app.sh
 fi
-cd "$PREVIOUS_PATH"
+# ビルドしたアプリを ~/Applications に配置
+APP_SOURCE="$COUNTDOWN_PATH/dist/Countdown.app"
+APP_DEST="$HOME/Applications/Countdown.app"
 
+rm -rf "$APP_DEST"
+ditto "$APP_SOURCE" "$APP_DEST"
+open "$APP_DEST"
+
+cd "$PREVIOUS_PATH"

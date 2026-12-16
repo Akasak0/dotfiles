@@ -1,6 +1,9 @@
 if status is-interactive
 # Commands to run in interactive sessions can go here
 
+# python
+mise activate fish | source # this sets up interactive sessions
+
 # homebrew
 export PATH="/opt/homebrew/bin:$PATH"
 export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"

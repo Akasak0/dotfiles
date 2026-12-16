@@ -16,6 +16,7 @@ cask "firefox" #Web browser#
 cask "discord" # Voice and text chat software
 cask "iterm2" # Terminal emulator as alternative to Apple's Terminal app
 cask "font-hackgen-nerd" # Hackgen font for Lazyvim
+cask "miro" # Online collaborative whiteboard platform
 
 ### Homebrew
 brew "telnet" # User interface to the TELNET protocol
