@@ -29,6 +29,54 @@
                     }
                 },
                 {
+                    "set_variable": {
+                        "name": "vim_layer",
+                        "value": 0
+                    }
+                },
+                {
+                    "set_variable": {
+                        "name": "vim_count",
+                        "value": 0
+                    }
+                },
+                {
+                    "set_variable": {
+                        "name": "vim_visual_mode",
+                        "value": 0
+                    }
+                },
+                {
+                    "set_variable": {
+                        "name": "vim_pending_d",
+                        "value": 0
+                    }
+                },
+                {
+                    "set_variable": {
+                        "name": "vim_pending_y",
+                        "value": 0
+                    }
+                },
+                {
+                    "set_variable": {
+                        "name": "vim_pending_g",
+                        "value": 0
+                    }
+                },
+                {
+                    "set_variable": {
+                        "name": "vim_pending_colon",
+                        "value": 0
+                    }
+                },
+                {
+                    "set_variable": {
+                        "name": "vim_pending_percent",
+                        "value": 0
+                    }
+                },
+                {
                     "conditions": [
                         {
                             "name": "vim_layer",
