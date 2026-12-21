@@ -17,6 +17,7 @@ cask "discord" # Voice and text chat software
 cask "iterm2" # Terminal emulator as alternative to Apple's Terminal app
 cask "font-hackgen-nerd" # Hackgen font for Lazyvim
 cask "miro" # Online collaborative whiteboard platform
+cask "coteditor" # Plain-text editor for web pages, program source codes and more
 
 ### Homebrew
 brew "telnet" # User interface to the TELNET protocol

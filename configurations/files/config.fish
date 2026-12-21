@@ -1,6 +1,8 @@
 if status is-interactive
 # Commands to run in interactive sessions can go here
 
+alias school="cd /Users/akasako/Documents/forSchool/2026-27"
+
 # python
 mise activate fish | source # this sets up interactive sessions
 
