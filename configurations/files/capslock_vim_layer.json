@@ -23,6 +23,12 @@
                     "key_code": "vk_none"
                 },
                 {
+                    "set_variable": {
+                        "expression": "native_caps_mode == 1 ? 0 : 1",
+                        "name": "native_caps_mode"
+                    }
+                },
+                {
                     "conditions": [
                         {
                             "name": "vim_layer",
@@ -50,7 +56,7 @@
             "from": {
                 "key_code": "caps_lock",
                 "modifiers": {
-                    "mandatory": [
+                    "optional": [
                         "caps_lock"
                     ]
                 }
@@ -62,6 +68,12 @@
                 },
                 {
                     "key_code": "vk_none"
+                },
+                {
+                    "set_variable": {
+                        "name": "native_caps_mode",
+                        "value": 0
+                    }
                 },
                 {
                     "set_variable": {
@@ -132,7 +144,14 @@
                     "set_caps_lock_led": "on"
                 }
             ],
-            "type": "basic"
+            "type": "basic",
+            "conditions": [
+                {
+                    "name": "native_caps_mode",
+                    "type": "variable_if",
+                    "value": 1
+                }
+            ]
         },
         {
             "description": "Caps Lock: toggle Vim layer and indicator",
@@ -214,7 +233,14 @@
                     "set_caps_lock_led": "auto"
                 }
             ],
-            "type": "basic"
+            "type": "basic",
+            "conditions": [
+                {
+                    "name": "native_caps_mode",
+                    "type": "variable_unless",
+                    "value": 1
+                }
+            ]
         },
         {
             "conditions": [
