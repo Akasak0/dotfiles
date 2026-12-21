@@ -124,24 +124,7 @@
                     }
                 },
                 {
-                    "conditions": [
-                        {
-                            "name": "vim_layer",
-                            "type": "variable_unless",
-                            "value": 1
-                        }
-                    ],
-                    "set_caps_lock_led": "auto"
-                },
-                {
-                    "conditions": [
-                        {
-                            "name": "vim_layer",
-                            "type": "variable_if",
-                            "value": 1
-                        }
-                    ],
-                    "set_caps_lock_led": "on"
+                    "set_caps_lock_led": "off"
                 }
             ],
             "type": "basic",
