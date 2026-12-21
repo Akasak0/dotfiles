@@ -80,6 +80,9 @@ NODE_VERSION=25.9.0
 mise use -g node@${NODE_VERSION}
 mise exec -- npm install -g chokidar-cli
 
+# Generate Karabiner-Elements configuration from compact sources.
+mise exec -- node "$DOTPATH/scripts/build_karabiner_config.js"
+
 # GCC のシンボリックリンクを作成
 BREW_PREFIX=$(brew --prefix)
 GCC_BIN="$BREW_PREFIX/bin"
