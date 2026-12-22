@@ -1336,7 +1336,8 @@
                     "key_code": "down_arrow",
                     "modifiers": [
                         "left_shift"
-                    ]
+                    ],
+                    "repeat": true
                 }
             ],
             "type": "basic"
@@ -1365,13 +1366,8 @@
             },
             "to": [
                 {
-                    "key_code": "down_arrow"
-                },
-                {
-                    "set_variable": {
-                        "name": "vim_count",
-                        "value": 0
-                    }
+                    "key_code": "down_arrow",
+                    "repeat": true
                 }
             ],
             "type": "basic"
@@ -1403,7 +1399,8 @@
                     "key_code": "up_arrow",
                     "modifiers": [
                         "left_shift"
-                    ]
+                    ],
+                    "repeat": true
                 }
             ],
             "type": "basic"
@@ -1432,13 +1429,8 @@
             },
             "to": [
                 {
-                    "key_code": "up_arrow"
-                },
-                {
-                    "set_variable": {
-                        "name": "vim_count",
-                        "value": 0
-                    }
+                    "key_code": "up_arrow",
+                    "repeat": true
                 }
             ],
             "type": "basic"
