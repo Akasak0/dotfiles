@@ -27,7 +27,7 @@ function makeDigitManipulator(digit) {
 function makeMotionManipulator(count, key, arrow) {
   const to = [];
   for (let i = 0; i < count; i += 1) {
-    to.push({ key_code: arrow, repeat: false });
+    to.push({ key_code: arrow });
   }
   to.push({ set_variable: { name: 'vim_count', value: 0 } });
 
